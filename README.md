@@ -1,0 +1,15 @@
+# who's in?
+
+A student concept for group plans: share a reel, see which friends saved something nearby, ask each of them privately, and book once every share is held. Not a Swiggy product.
+
+Real in this demo: caption reading (fixed rules), place matching, private answers, the deadline, and the money split. Made up: people, places, offers, payments and Swiggy's replies. No order is ever placed.
+
+    npm test        # rules
+    npm start       # open the page
+
+- `js/understand.mjs` caption and note to plain fields. `LLM_CONTRACT` has the prompt and shape a language model would use instead.
+- `js/suggest.mjs` fields to one plan, plus the nearby place friends saved
+- `js/plan.mjs` answers, deadline, shares, release
+- `tools/bake.html` three.js scene that rendered every picture
+
+GSAP (standard licence), Lenis (MIT) and Inter (OFL) are bundled.
