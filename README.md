@@ -10,6 +10,6 @@ Real in this demo: caption reading (fixed rules), place matching, private answer
 - `js/understand.mjs` caption and note to plain fields. `LLM_CONTRACT` has the prompt and shape a language model would use instead.
 - `js/suggest.mjs` fields to one plan, plus the nearby place friends saved
 - `js/plan.mjs` answers, deadline, shares, release
-- `tools/bake.html` three.js scene that rendered every picture
+- `js/game.mjs` the step-by-step game
 
-GSAP (standard licence), Lenis (MIT) and Inter (OFL) are bundled.
+See [CREDITS.md](CREDITS.md) for the 3D models, faces and fonts.

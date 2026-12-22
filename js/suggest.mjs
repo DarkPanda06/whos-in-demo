@@ -16,11 +16,11 @@ export function suggest(u, kind = u.kind) {
   }
   if (kind === 'scenes') {
     const near = Object.values(PLACES).filter((q) => q.id !== p.id && q.table && dist(p, q) < 120).sort((a, b) => dist(p, a) - dist(p, b))[0];
-    return { ...base, offer: p.event.what, rule: null, when: `${cap(p.event.day)}, ${p.event.time}`, need: 4, share: p.event.price, extra: near && { id: near.id, title: near.name, img: near.img, line: `Table at ${near.table.time}, ${Math.round(dist(p, near))} m away`, saves: near.saves, price: 0 } };
+    return { ...base, offer: p.event.what, rule: null, when: `${cap(p.event.day)}, ${p.event.time}`, need: 3, share: p.event.price, extra: near && { id: near.id, title: near.name, img: near.img, line: `Table at ${near.table.time}, ${Math.round(dist(p, near))} m away`, saves: near.saves, price: 0 } };
   }
   const o = p.table.offer, day = o?.day ?? u.day ?? 'tonight';
   const near = Object.values(PLACES).filter((q) => q.id !== p.id && q.event?.day === day && q.saves.length > 1 && dist(p, q) < 120).sort((a, b) => b.saves.length - a.saves.length)[0];
-  return { ...base, offer: offerText(o), rule: o ? 'if you dine in' : null, when: `${cap(day)}, ${p.table.time}`, need: 4, share: 0, extra: near && { id: near.id, title: near.name, img: near.img, line: `${near.event.what}, ${near.event.time}. ${Math.round(dist(p, near))} m away`, saves: near.saves, price: near.event.price } };
+  return { ...base, offer: offerText(o), rule: o ? 'if you dine in' : null, when: `${cap(day)}, ${p.table.time}`, need: 3, share: 0, extra: near && { id: near.id, title: near.name, img: near.img, line: `${near.event.what}, ${near.event.time}. ${Math.round(dist(p, near))} m away`, saves: near.saves, price: near.event.price } };
 }
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
