@@ -11,5 +11,7 @@ Real in this demo: caption reading (fixed rules), place matching, private answer
 - `js/suggest.mjs` fields to one plan, plus the nearby place friends saved
 - `js/plan.mjs` answers, deadline, shares, release
 - `js/game.mjs` the step-by-step game
+- `js/me.mjs` the player's name, city and home, kept in memory only
+- `js/reel.mjs` draws the reels
 
 See [CREDITS.md](CREDITS.md) for the 3D models, faces and fonts.

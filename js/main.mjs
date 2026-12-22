@@ -1,4 +1,4 @@
-import { startGame } from './game.mjs'; import { startChat } from './chat.mjs';
+import { startGame, playCase } from './game.mjs'; import { startChat } from './chat.mjs';
 const { gsap, ScrollTrigger, Lenis } = window, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 gsap.registerPlugin(ScrollTrigger); const calm = matchMedia('(prefers-reduced-motion:reduce)').matches; if (calm) gsap.globalTimeline.timeScale(20);
 let lenis = null; if (!calm) { lenis = new Lenis({ lerp: .1 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
@@ -16,5 +16,7 @@ ScrollTrigger.create({ trigger: '.hero', start: 'bottom 90', end: 'max', toggleC
 ScrollTrigger.create({ trigger: '.why', start: 'top 34', end: 'bottom 34', toggleClass: { targets: 'header', className: 'dark' } });
 $$('.say p').forEach((p) => { p.innerHTML = p.textContent.split(' ').map((w) => `<span class="w">${w}</span>`).join(' '); gsap.to(p.children, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 84%', end: 'bottom 56%', scrub: .4 } }); });
 if (!calm) { gsap.to('.ball', { rotation: 160, ease: 'none', scrollTrigger: { trigger: '.why', start: 'top bottom', end: 'bottom top', scrub: .6 } }); $$('footer>img').forEach((e, i) => gsap.fromTo(e, { y: 130, rotation: i ? -30 : 20 }, { y: -60, rotation: i ? 14 : -14, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: .6 } })); }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-case]'); if (b) playCase(b.dataset.case); });
+gsap.from('.case', { y: 70, opacity: 0, duration: .8, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: '.cases', start: 'top 62%' } }); if (!calm) $$('.case>img').forEach((e, i) => gsap.to(e, { y: -12, rotation: i % 2 ? 4 : -4, duration: 2.2 + i * .3, repeat: -1, yoyo: true, ease: 'sine.inOut' }));
 startGame(gsap, ScrollTrigger, () => { const t = $('#play'); if (Math.abs(t.getBoundingClientRect().top) > 4) lenis ? lenis.scrollTo(t, { duration: .6 }) : t.scrollIntoView(); }); startChat(gsap, ScrollTrigger); document.fonts.ready.then(() => ScrollTrigger.refresh());
 if (location.hash && $(location.hash)) setTimeout(() => lenis ? lenis.scrollTo($(location.hash), { immediate: true }) : $(location.hash).scrollIntoView(), 80);

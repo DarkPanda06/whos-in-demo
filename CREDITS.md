@@ -15,7 +15,7 @@
 - Balloon: [Balloon](https://sketchfab.com/3d-models/78b1016e1a38434b8f4d5741b1f0720c) by Lydechaser
 - Sunglasses: [Heart shaped shades](https://sketchfab.com/3d-models/8cfae5ff022e428490dec84fc5dd1043) by Lassi Kaukonen
 
-Faces: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft, MIT.
+Faces and buildings: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) by Microsoft, MIT.
 Studio light: [Poly Haven](https://polyhaven.com/a/studio_small_08), CC0.
 Wordmark drawn from [Bagel Fat One](https://fonts.google.com/specimen/Bagel+Fat+One), OFL. Text in Inter, OFL.
 Motion: GSAP (standard licence) and Lenis (MIT).

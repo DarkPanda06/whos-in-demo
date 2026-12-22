@@ -1,6 +1,6 @@
 // Sample world. Every person, place, price and offer is invented. x and y are metres on the demo map.
 export const FRIENDS = {
-  isha: { name: 'Isha', c: '#FC8019' }, arjun: { name: 'Arjun', c: '#2F6BFF' }, meera: { name: 'Meera', c: '#E0408A' },
+  me: { name: 'You', c: '#FC8019', face: 'cool' }, arjun: { name: 'Arjun', c: '#2F6BFF' }, meera: { name: 'Meera', c: '#E0408A' },
   dev: { name: 'Dev', c: '#1E9E6A' }, zoya: { name: 'Zoya', c: '#7B4DFF' }, rohan: { name: 'Rohan', c: '#C2571A' },
 };
 export const PLACES = {

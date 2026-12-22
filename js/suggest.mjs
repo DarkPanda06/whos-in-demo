@@ -12,7 +12,7 @@ export function suggest(u, kind = u.kind) {
   const base = { kind, service: SERVICE[kind], known: true, id: p.id, title: p.name, img: p.img, saves: p.saves, others: can(p) };
   if (kind === 'food') {
     const o = p.delivery.offer, cart = p.delivery.cart, off = !o || cart < o.min * 100 ? 0 : o.type === 'percent' ? Math.round(cart * o.value / 100) : o.value * 100;
-    return { ...base, offer: offerText(o), rule: o ? `on orders above ₹${o.min}` : null, when: 'Tonight, one drop at the hostel gate', need: 3, going: 4, total: cart - off, cart, off };
+    return { ...base, offer: offerText(o), rule: o ? `on orders above ₹${o.min}` : null, when: 'Tonight, one delivery', need: 3, going: 4, total: cart - off, cart, off };
   }
   if (kind === 'scenes') {
     const near = Object.values(PLACES).filter((q) => q.id !== p.id && q.table && dist(p, q) < 120).sort((a, b) => dist(p, a) - dist(p, b))[0];
