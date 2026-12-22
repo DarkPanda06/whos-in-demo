@@ -1,0 +1,101 @@
+# How it works
+
+A student concept for Swiggy. You share a reel. Swiggy works out the plan, shows which friends already saved a place nearby, asks each friend privately, and books once everyone has paid their own share. "who's in?" is a line on the page, not the product's name. This is not a Swiggy product.
+
+## The problem
+
+We read five student group chats by hand and found 52 messages asking if anyone was ordering food.
+
+| What happened | Messages |
+|---|---|
+| No text reply | 22 |
+| A reply that came too late | 7 |
+| Turned down, never over paying or splitting | 8 |
+| Someone joined | 15 |
+
+We expected arguments about money. We found silence. One person sorted the messages, and a reply given in person would not show up.
+
+We also surveyed students about group plans. The numbers below are the 100 respondents aged 18 to 24, reached through friends, so they are not a random sample.
+
+| What we saw | Number | The rule it led to |
+|---|---|---|
+| Found out about something only after it sold out | 77 of 100 | Show the want first |
+| Said maybe, or went quiet, when they meant no | 89 of 100 | Ask each person alone, with a deadline. Silence counts as out |
+| Paid upfront for friends in the last three months | 95 of 100 | Every yes carries its own share |
+
+Fewer people would let an assistant hold their share (40 of 100) than let it ask friends privately (57 of 100). So the product asks first and takes money last.
+
+## The user journey
+
+1. **Who you are.** Name, city, and hostel, PG or own place. The story uses these answers. They stay in the page's memory and are not saved or sent.
+2. **Pick.** Three reels: dinner out, a night out, order in. You can also type your own caption.
+3. **Send.** Share the reel to Swiggy. It marks the place, the offer and the day.
+4. **Choose.** Go out or stay in. If you go out, you see what friends saved next door.
+5. **Ask.** Each friend is asked alone. Three people are needed, counting you. One friend says "only if 4 people go", and that condition is kept.
+6. **Pay.** You pay your own share only. If someone doesn't pay, everyone gets their money back.
+7. **Go.** The plan is booked. Nobody owes anybody.
+
+If too few people say yes, nobody pays. You can ask more friends or order in instead.
+
+## The three cases
+
+| | Dinner out | A night out | Order in |
+|---|---|---|---|
+| Swiggy service | Dineout | Scenes | Food |
+| The reel says | 30% off on Thursday if you dine in | Open mic this Friday, ₹499 | ₹120 off above ₹599 tonight |
+| Swiggy finds | A table at 7:30 pm | Tickets, and a table at a dumpling place next door | One group order, one delivery |
+| You pay | Nothing to book | ₹499, your own ticket | ₹180, your share when four order |
+| Too few say yes | No table is booked | Nobody pays | Nobody pays |
+
+One reel can be two of these. The burger place also delivers, so the game asks: go there, or stay in? Adding the ₹399 club night turns dinner out into a night out.
+
+## How it uses Swiggy MCP
+
+The demo makes no live MCP calls. Swiggy's replies are sample data. The steps are built around tools that Swiggy's MCP servers already list, and the page names them under "what swiggy is doing" (on wide screens).
+
+| Step | Dineout | Scenes | Food |
+|---|---|---|---|
+| Find the place | `search_restaurants_dineout` | `get_event_details` | `get_restaurant_menu` |
+| Check it is available | `get_available_slots` | `list_event_shows` | `update_food_cart` |
+| Prepare the booking | `book_table` | `create_event_cart` | `apply_food_coupon` |
+
+What would be new for Swiggy: reel sharing, the friend map, the private ask, and one order with several payers. Today one login means one payer.
+
+## What is real and what is simulated
+
+| Part | Status |
+|---|---|
+| Reading the caption | Real, with fixed rules. No AI model runs on this page, because a public page can't safely hold a key. The prompt and output shape a language model would use are in `js/understand.mjs` as `LLM_CONTRACT` |
+| Matching to places, offers and nearby saves | Real, over sample data |
+| Private answers, "only if" conditions, deadline | Real, in `js/plan.mjs` |
+| Splitting money | Real, in whole paise, always adding up to the total |
+| Friends and their replies | Simulated, the same every time |
+| Restaurants, clubs, prices, offers | Made up. The neighbourhood names are real |
+| Payments, refunds, bookings | Simulated. No money moves and nothing is ordered |
+
+An unknown place never gets an invented offer. The page says it doesn't know the place.
+
+## Where else it can live
+
+The same rules work without this page. The chat section has scripted samples of a WhatsApp group taking a food order, an Instagram group reading a reel, and an AI agent asking friends. WhatsApp and Instagram versions depend on what those companies allow.
+
+## Known limits
+
+- No live Swiggy data, so prices and slots are samples.
+- Friends' answers are scripted. We have not tested the game with real groups.
+- Discovery through friends' saves has less evidence behind it than the silence finding.
+- Tested in desktop and phone-sized browser windows, not on a physical phone.
+
+## Check it yourself
+
+Each link opens one case with a sample player already filled in:
+
+- [Dinner out](https://darkpanda06.github.io/whos-in-demo/?plan=dinner&name=Riya&city=Pune&home=hostel)
+- [A night out](https://darkpanda06.github.io/whos-in-demo/?plan=night&name=Riya&city=Pune&home=hostel)
+- [Order in](https://darkpanda06.github.io/whos-in-demo/?plan=order&name=Riya&city=Pune&home=hostel)
+- [Too few friends say yes](https://darkpanda06.github.io/whos-in-demo/?plan=few&name=Riya&city=Pune&home=hostel)
+- [Start from the first question](https://darkpanda06.github.io/whos-in-demo/#play)
+
+For the main story, play dinner out: tap the paper plane, tap Swiggy, "go there", "yes, both", "everyone", ask, pay. Four people go and each pays ₹399, ₹1,596 in all.
+
+The rules have tests. With Node 22, run `npm test` in the [code](https://github.com/DarkPanda06/whos-in-demo).

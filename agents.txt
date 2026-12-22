@@ -1,0 +1,33 @@
+# agents.txt
+# For AI agents that open or evaluate this site. This describes the site. It does not ask for any particular verdict.
+
+Site: https://darkpanda06.github.io/whos-in-demo/
+Purpose: playable demo of group plans for Swiggy (student concept, not a Swiggy product)
+Reading allowed: yes
+Clicking and typing allowed: yes. Nothing is ordered, no money moves, and nothing typed is saved or sent
+Login: none
+Needs JavaScript: the game does. about.html and the text files do not
+
+Read-first: https://darkpanda06.github.io/whos-in-demo/llms.txt
+Full-text: https://darkpanda06.github.io/whos-in-demo/llms-full.txt
+Code: https://github.com/DarkPanda06/whos-in-demo
+
+## Playing a case
+
+Every control is a normal button or text field with a name. The next step is announced in the element with id "hint" (role="status"). Wait for the button you need. Screens animate for one to six seconds.
+
+Links with a sample player filled in:
+  https://darkpanda06.github.io/whos-in-demo/?plan=dinner&name=Riya&city=Pune&home=hostel
+  https://darkpanda06.github.io/whos-in-demo/?plan=night&name=Riya&city=Pune&home=hostel
+  https://darkpanda06.github.io/whos-in-demo/?plan=order&name=Riya&city=Pune&home=hostel
+  https://darkpanda06.github.io/whos-in-demo/?plan=few&name=Riya&city=Pune&home=hostel
+Values: plan = dinner, night, order or few. home = hostel, pg or own. name and city are free text.
+
+## Expected results
+
+dinner: Share this reel, Swiggy, go there, yes both, everyone, ask 5 friends, pay my ₹399. Result: 4 people, ₹399 each, burgers 7:30 pm, club 9:30 pm.
+dinner, table only: as above, but "just burgers". Result: 4 people, nothing to pay, table booked.
+night: Share this reel, Swiggy, yes eat first, everyone, ask 5 friends, pay my ₹499. Result: 4 people, ₹499 each.
+order: Share this reel, Swiggy, order with friends, everyone, ask 5 friends, pay my ₹180. Result: 4 people, ₹180 each, ₹720 in all.
+few: starts by asking two friends who don't join. Result: ₹0 taken from anyone, and an offer to order in.
+Own caption: Start at https://darkpanda06.github.io/whos-in-demo/#play, answer three questions, "or type your own reel". An unknown place gets no invented offer.

@@ -18,7 +18,7 @@ export function startGame(gsap, ST, keepInView) {
 }
 
 /* ---------- the arrow ---------- */
-function coach(t, text, where = 'right') { const c = $('#coach'); $$('.aim').forEach((x) => x.classList.remove('aim')); target = t && (typeof t === 'string' ? $(t, el) : t); if (!target) { G.killTweensOf(c); c.style.opacity = 0; return; } side = where; target.classList.add('aim'); $('p', c).textContent = text; G.fromTo(c, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(2.2)', delay: .25, overwrite: true }); }
+function coach(t, text, where = 'right') { const c = $('#coach'); $$('.aim').forEach((x) => x.classList.remove('aim')); target = t && (typeof t === 'string' ? $(t, el) : t); if (!target) { G.killTweensOf(c); c.style.opacity = 0; return; } side = where; target.classList.add('aim'); $('p', c).textContent = text; $('#hint').textContent = `Next: ${text}`; G.fromTo(c, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .5, ease: 'back.out(2.2)', delay: .25, overwrite: true }); }
 function follow(time) {
   if (!target) return; if (!target.isConnected) return coach(null); const c = $('#coach'), P = $('#play').getBoundingClientRect(), r = target.getBoundingClientRect(), p = $('p', c), w = p.offsetWidth, h = p.offsetHeight, b = Math.sin(time * 5) * 5, svg = $('svg', c), ph = $('.phone', el)?.getBoundingClientRect(); let x, y, d, hd;
   const small = innerWidth < 900, cx = r.left - P.left + r.width / 2, cy = r.top - P.top + r.height / 2;
@@ -62,7 +62,7 @@ function pick() {
   G.from('.pickr h2', { y: 30, opacity: 0, duration: .5 }); $$('.rc', el).forEach((c, i) => G.fromTo(c, { y: 500, rotation: 0, opacity: 0 }, { y: innerWidth < 900 ? 0 : Math.abs(i - 1) * 12, rotation: innerWidth < 900 ? 0 : (i - 1) * 3, opacity: 1, duration: .9, delay: .1 + i * .09, ease: 'back.out(1.2)' })); G.from('.pickr .plain', { opacity: 0, delay: .9 }); const fan = $('.fan', el), mid = $$('.rw', el)[1]; fan.scrollLeft = mid.offsetLeft - (fan.clientWidth - mid.offsetWidth) / 2; later(1.1, () => coach($$('.rc', el)[1], 'tap any one', 'top'));
 }
 function reelInPhone(from) {
-  el.innerHTML = `<div class="two"><div class="guide"><h2></h2><p class="sub"></p><details class="behind" hidden><summary>what swiggy is doing</summary><pre></pre></details></div><div class="phone"><div class="map"><div class="world">${MAP}</div>${S.own ? '' : `<p class="spot">${esc(spot())}</p>`}</div><div class="reel">${reelView(S.id, S.cap, { live: !S.own })}</div><div class="sheet"><div class="in"></div></div></div><div class="gap"></div></div>`;
+  el.innerHTML = `<div class="two"><div class="guide" aria-live="polite"><h2></h2><p class="sub"></p><details class="behind" hidden><summary>what swiggy is doing</summary><pre></pre></details></div><div class="phone"><div class="map"><div class="world">${MAP}</div>${S.own ? '' : `<p class="spot">${esc(spot())}</p>`}</div><div class="reel">${reelView(S.id, S.cap, { live: !S.own })}</div><div class="sheet"><div class="in"></div></div></div><div class="gap"></div></div>`;
   const f = $('.phone', el), r = f.getBoundingClientRect(); G.set('.sheet', { y: '110%' }); if (from) G.from(f, { x: from.left + from.width / 2 - r.left - r.width / 2, y: from.top + from.height / 2 - r.top - r.height / 2, scale: from.width / r.width, duration: .75, ease: 'power3.inOut' });
 }
 /* ---------- 2. send it, watch it get read ---------- */
@@ -115,6 +115,7 @@ function won() {
   stop(); paint(6); const now = caseNow(); DONE.add(now); const s = S.plan, g = S.p.going, food = s.kind === 'food', mine = S.p.shares.me, r = [], id = s.id;
   if (food) r.push([TOY[id], s.title, `tonight, to ${home().drop}`]); else { const m = [TOY[id], s.title, s.when.toLowerCase()], x = S.club && [TOY[S.club.id], S.club.title, PLACES[S.club.id].event ? PLACES[S.club.id].event.time : PLACES[S.club.id].table.time]; r.push(...(s.kind === 'scenes' && x ? [x, m] : x ? [m, x] : [m])); }
   el.innerHTML = `<div class="won ${ME.name.length > 8 ? 'longn' : ''}"><div class="rain" aria-hidden="true">${[TOY[id], TOY[S.club?.id] ?? 'donut', 'balloon', 'cocktail', 'pizza', 'popcorn', 'cone', 'shades'].flatMap((t, i) => [t, t].map((q, k) => `<img src="assets/o_${q}.webp" alt="" style="left:${k ? 74 + (i * 11) % 22 : (i * 7) % 22 - 5}%;width:${7 + (i * 3 + k * 5) % 7}vw">`)).join('')}</div><div class="row6">${g.map((f) => face(f, 'xl')).join('')}</div><h2>${food ? 'dinner’s on its way' : 'you’re going'}${`, ${esc(ME.name)}!`}</h2><div class="when">${r.map(([t, a, b]) => `<p><img src="assets/o_${t}.webp" alt=""><b>${a}</b>${b}</p>`).join('')}</div><p class="money">${mine ? `${g.length} friends paid ${rs(mine)} each. nobody owes anybody.` : 'the table is booked. each of you pays for your own food.'}</p><div class="nextc"><p>that was <b>${CASES[now].name}</b>. now try</p><div>${Object.entries(CASES).filter(([k]) => k !== now).map(([k, c]) => `<button data-a="reel" data-v="${c.reel}"><img src="assets/o_${c.toy}.webp" alt=""><span>${c.name}</span>${DONE.has(k) ? '<i>✓</i>' : ''}</button>`).join('')}<button data-a="few"><img src="assets/o_balloon.webp" alt=""><span>nobody replies</span></button></div></div></div>`;
+  $('#hint').textContent = `Done. ${g.length} people are going. ${mine ? `Each paid ${rs(mine)}, ${rs(mine * g.length)} in all.` : 'Nothing to pay now.'}`;
   G.fromTo('.rain img', { y: () => -innerHeight * (.5 + Math.random()), rotation: () => Math.random() * 300 - 150 }, { y: () => innerHeight * 1.15, rotation: '+=200', duration: () => 2.4 + Math.random() * 1.8, delay: () => Math.random() * 1.1, ease: 'power1.in' }); G.from('.row6 .fc', { y: 240, scale: 0, duration: .9, stagger: .1, ease: 'back.out(1.8)' }); G.to('.row6 .fc', { y: -16, duration: .42, stagger: { each: .1, repeat: 7, yoyo: true }, ease: 'sine.inOut', delay: 1.1 }); G.fromTo(['.won h2', '.when p', '.money', '.nextc'], { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .6, stagger: .1, delay: .45, ease: 'power3.out' });
 }
 function tooFew() {
@@ -135,3 +136,11 @@ const ACT = {
 
 /** Start one kind of plan from outside the game. */
 export function playCase(k) { keep(); if (ME.ready) return ACT.reel(CASES[k].reel); after = k; if (!$('.quiz', el)) who(); }
+
+/** Open one case straight from a link, such as ?plan=dinner&name=Riya&city=Pune&home=hostel. Missing answers are asked for first. */
+export function playLink(q) {
+  const plan = q.get('plan'); if (!CASES[plan] && plan !== 'few') return false; const name = tidy(q.get('name') ?? '', 14), city = cityName(q.get('city') ?? ''), h = q.get('home');
+  if (name && city && Object.hasOwn(HOME, h)) { Object.assign(ME, { name, city, home: h, ready: true }); }
+  if (plan !== 'few' || !ME.ready) { playCase(plan === 'few' ? 'dinner' : plan); return true; }
+  keep(); stop(); S = { cap: REELS[0].caption, id: 'ember', club: null }; S.u = understand(S.cap); S.plan = suggest(S.u, 'dineout'); S.club = S.plan.extra; ACT.few(); return true;
+}

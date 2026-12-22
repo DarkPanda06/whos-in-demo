@@ -1,0 +1,6 @@
+# Everyone may read this site, including AI assistants and evaluators.
+# Start with llms.txt or about.html.
+User-agent: *
+Allow: /
+
+Sitemap: https://darkpanda06.github.io/whos-in-demo/sitemap.xml

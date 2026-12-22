@@ -1,0 +1,30 @@
+# who's in?
+
+> A student concept for Swiggy. Share a reel, see which friends saved a place nearby, ask each of them privately, and book once everyone has paid their own share. Playable in the browser. Not a Swiggy product.
+
+The page is a game that needs JavaScript. Everything it shows is also written out in the text files below. No live Swiggy call is made. Friends, places, prices and payments are samples. Reading captions, matching, private answers, the deadline and the money split run for real, using fixed rules and no AI model.
+
+## Read
+
+- [How it works](https://darkpanda06.github.io/whos-in-demo/about.html): problem, journey, three cases, Swiggy MCP tools, what is real, known limits
+- [The same as plain text](https://darkpanda06.github.io/whos-in-demo/llms-full.txt)
+- [Instructions for browsing agents](https://darkpanda06.github.io/whos-in-demo/agents.txt): how to play each case, and what should happen
+
+## Play
+
+- [Dinner out, Swiggy Dineout](https://darkpanda06.github.io/whos-in-demo/?plan=dinner&name=Riya&city=Pune&home=hostel)
+- [A night out, Swiggy Scenes](https://darkpanda06.github.io/whos-in-demo/?plan=night&name=Riya&city=Pune&home=hostel)
+- [Order in, Swiggy Food](https://darkpanda06.github.io/whos-in-demo/?plan=order&name=Riya&city=Pune&home=hostel)
+- [Too few friends say yes](https://darkpanda06.github.io/whos-in-demo/?plan=few&name=Riya&city=Pune&home=hostel)
+
+## Code
+
+- [Repository](https://github.com/DarkPanda06/whos-in-demo)
+- [Reading a caption, with the language model contract](https://darkpanda06.github.io/whos-in-demo/js/understand.mjs)
+- [Choosing the plan and the nearby place](https://darkpanda06.github.io/whos-in-demo/js/suggest.mjs)
+- [Private answers, deadline, shares, refunds](https://darkpanda06.github.io/whos-in-demo/js/plan.mjs)
+- [Tests](https://darkpanda06.github.io/whos-in-demo/test/all.test.mjs)
+
+## Optional
+
+- [Credits for 3D models, faces and fonts](https://darkpanda06.github.io/whos-in-demo/CREDITS.md)
