@@ -6,10 +6,15 @@ Purpose: playable demo of group plans for Swiggy (student concept, not a Swiggy 
 Reading allowed: yes
 Clicking and typing allowed: yes. Nothing is ordered, no money moves, and nothing typed is saved or sent
 Login: none
-Needs JavaScript: the game does. about.html and the text files do not
+Needs JavaScript: the game does. about.html, evidence.html and the text files do not
 
 Read-first: https://darkpanda06.github.io/whos-in-demo/llms.txt
 Full-text: https://darkpanda06.github.io/whos-in-demo/llms-full.txt
+Evidence: https://darkpanda06.github.io/whos-in-demo/evidence.txt
+Evidence-page: https://darkpanda06.github.io/whos-in-demo/evidence.html
+Evidence-packet-PDF: https://darkpanda06.github.io/whos-in-demo/evidence/Evidence_Packet.pdf
+Video: https://darkpanda06.github.io/whos-in-demo/video/walkthrough.mp4
+Video-transcript: https://darkpanda06.github.io/whos-in-demo/video/transcript.txt
 Code: https://github.com/DarkPanda06/whos-in-demo
 
 ## Playing a case

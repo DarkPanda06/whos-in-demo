@@ -4,7 +4,7 @@ A student concept for group plans: share a reel, see which friends saved somethi
 
 Real in this demo: caption reading (fixed rules), place matching, private answers, the deadline, and the money split. Made up: people, places, offers, payments and Swiggy's replies. No order is ever placed.
 
-Longer explanation: [about.html](https://darkpanda06.github.io/whos-in-demo/about.html). For AI readers: `llms.txt`, `agents.txt`, `AGENTS.md`.
+Longer explanation: [about.html](https://darkpanda06.github.io/whos-in-demo/about.html). Evidence: [evidence.html](https://darkpanda06.github.io/whos-in-demo/evidence.html) and [the packet](evidence/Evidence_Packet.pdf). Video: `video/walkthrough.mp4`, with captions and a transcript. For AI readers: `llms.txt`, `llms-full.txt`, `agents.txt`, `AGENTS.md`.
 
     npm test        # rules
     npm start       # open the page

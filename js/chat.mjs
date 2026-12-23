@@ -25,5 +25,18 @@ function plan(open, wait) {
   const end = () => { if (P.standing().length < 4 || P.status !== 'ASKING') return; at(.9, () => { P.close(); card(`<div class="ans"><div><b>table for 4, ${s.when.toLowerCase()}</b><small>${s.extra.title} is next door with a ${s.extra.line.split('. ')[0]}. Arjun, Meera and Zoya saved it. Add it?</small></div></div>`); }); };
   at(wait, draw); ['meera', 'arjun', 'zoya'].forEach((w, i) => at(wait + 1 + i * .9, () => { P.answer(w, true); draw(); end(); }));
 }
-function show(i) { cur = i; run.forEach(clearTimeout); run = []; $('#thread').innerHTML = ''; [...$('#tabs').children].forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); }); $('#chatnote').textContent = TABS[i][2] + ' This one is a sample.'; PLAY[i](); }
-export function startChat(gsap, ST) { G = gsap; $('#tabs').innerHTML = TABS.map(([a, b]) => `<button role="tab"><span>${a}</span><span>${b}</span></button>`).join(''); [...$('#tabs').children].forEach((b, i) => b.addEventListener('click', () => show(i))); ST.create({ trigger: '#chat', start: 'top 60%', onEnter: () => { if (!seen) { seen = true; show(0); } } }); }
+function show(i) { cur = i; run.forEach(clearTimeout); run = []; $('#thread').innerHTML = ''; [...$('#tabs').children].forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; }); $('#chatnote').textContent = TABS[i][2] + ' This one is a sample.'; PLAY[i](); }
+export function startChat(gsap, ST) {
+  G = gsap;
+  $('#tabs').innerHTML = TABS.map(([a, b], i) => `<button type="button" role="tab" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span>${a}</span><span>${b}</span></button>`).join('');
+  const btns = [...$('#tabs').children];
+  btns.forEach((b, i) => {
+    b.addEventListener('click', () => show(i));
+    b.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return; e.preventDefault(); const n = (i + d + btns.length) % btns.length; btns[n].focus(); show(n);
+    });
+  });
+  $('#replay')?.addEventListener('click', () => { seen = true; show(cur); });
+  ST.create({ trigger: '#chat', start: 'top 60%', onEnter: () => { if (!seen) { seen = true; show(0); } } });
+}

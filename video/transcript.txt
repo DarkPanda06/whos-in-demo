@@ -1,0 +1,61 @@
+GROUP PLANS INSIDE SWIGGY: PROTOTYPE WALKTHROUGH
+Length 3:58. English. Filler and repeated words removed.
+
+SUMMARY
+A new Plans tab inside Swiggy turns a saved reel into a group booking. Swiggy asks each friend privately, everyone pays their own share, and if too few can go, the people who said yes order in together instead. It joins Swiggy Dineout, Scenes and Food in one flow.
+
+WHAT IS REAL
+- The nearby restaurants marked "live from Swiggy" come from Swiggy's MCP server (search_restaurants_dineout).
+- The Telegram group and bot, the private answers, the live count, the bill split and the Google Calendar event really work.
+
+WHAT IS SIMULATED
+- Ember Grill, Low Ceiling, their offers, and every booking, order and payment. No money moves.
+- The fourth friend, Zoya, is scripted.
+- The reel's caption is read by fixed rules in our prototype, not by Swiggy's MCP.
+- This is a student concept, not the Swiggy app.
+
+TRANSCRIPT, WITH WHAT IS ON SCREEN
+
+[0:00] The problem
+On screen: Three iPhones side by side: the presenter's large phone, and smaller phones for two friends, Meera and Arjun. The presenter scrolls video reels and stops on a burger reel offering 30% off on Thursdays.
+Said: Okay. Hi guys. So this is my phone, and these, you can see, are my friends Meera and Arjun. These are their phones. So just like any normal night in the hostel, you can see me doomscrolling. I was just looking at some deals, some DJ sets, and oh, this seemed interesting. This offer seems pretty good. I might want to go and check this place out. So usually I would maybe just send this to my group. But what usually happens is people won't reply, the plan doesn't get made, and the plan dies right there.
+
+[0:34] Send the reel to Swiggy
+On screen: The reel is shared to Swiggy. Swiggy shows "Go out, or order in?" for Ember Grill: a table on Thursday at 7:30 pm with 30% off, or delivery to the hostel with 20% off.
+Said: So instead, what we've done is I can just share the reel itself with Swiggy. The MCP processes that reel, and it finds the exact place with the offer. Now in this case, I can actually go there, book a table there using Dineout, and actually go there to eat with my friends for dinner. Or I could also use Swiggy Food and order it to my hostel. Right now I want to go there,
+
+[0:56] A club friends saved
+On screen: The Ember Grill page says Meera, Arjun and Zoya saved Low Ceiling, a club 62 m away with a DJ night at 9:30 pm for ₹399 each. Below it, "Also near you, live from Swiggy" lists real restaurants, including Turger Burger and Burgrill.
+Said: so let's see how that works. And here's what Swiggy has found: some of my friends, Meera and Arjun and Zoya, found a reel about this club called Low Ceiling that seems to be nearby. So I can also add that club, since part of my group is already interested in going there, to the itinerary. It's just next to that place. So let's add that as well, and ask our friends if they want to go.
+
+[1:21] Ask friends privately
+On screen: Arjun gets the question in the Swiggy app. Meera gets it from a bot in a real Telegram group. The count goes up as people say yes.
+Said: And just like that, you can see Arjun gets a prompt on his Swiggy app, but they also get a prompt here in our group. So both of them say, yeah, let's go, I'm in. And so does Arjun. And that's it.
+
+[1:35] Everyone pays their share
+On screen: Each person pays ₹399 (demo money). The phones show "You're going!" with a table at 7:30 pm, the club at 9:30 pm and ₹0 owed. The plan is then saved in Google Calendar.
+Said: And now we can all put our money in a hold, so that everybody's actually included in the group. So that everybody's actually paying upfront. By paying upfront, it solves a lot of problems for the group organizer. And just like that, I can add this to my Google Calendar. You can see right here, I just added it to my Google Calendar. And yeah, this event is done. Lovely.
+
+[1:58] When too few can go
+On screen: A second plan is sent. Meera says yes and Arjun says no.
+Said: What happens in the case where the group doesn't actually end up making the plan complete? Let's try that again. So let's just ask some friends. And quickly, so Meera is in, but Arjun is out. Arjun is not going to come. And so there are not enough people this time to book that table.
+
+[2:23] Order in instead
+On screen: The phone says "Not enough people this time". The presenter taps "Order in together instead". The presenter and Meera pay ₹300 each (demo money) and see "Order placed". Arjun pays nothing.
+Said: But me and Meera, we still want to have that burger, and we saw that there was a discount, even 20%, if we order in. So instead of going out, both of us can order in together. In a similar way, we hold our share of that order and place the order, and just like classic Swiggy, it comes back to us. So we do group orders and group bookings, both in the same flow.
+
+[2:45] One flow, three services
+On screen: The Swiggy-style home page with Food, Instamart, Dineout, Scenes and a new Plans tab.
+Said: So the great thing about this is that we get to do group orders, like we do on Swiggy Food, ordering in. Of course, group bookings in Dineout. We can go out to eat as a group. We can even book events like we did. We can book club nights or DJ nights, or any sort of ticketed event through Swiggy Scenes, again as a group.
+
+[3:04] Live Swiggy MCP data
+On screen: The live restaurant list again, on a friend's phone.
+Said: And of course, by the way, we have the Swiggy MCP live. These are real locations close to our location, Chandigarh, being pulled from the MCP. And you can look at something like this group plan feature, where we can see our social graph,
+
+[3:15] What your friends saved
+On screen: The Plans tab: a map of places friends saved, with their faces on each place.
+Said: where all of these places have been saved by our friends nearby us. And so we have this whole social aspect to the feature as well. And the best part about booking is that all of the asks, the Telegram DMs, they're going to be private.
+
+[3:26] Private answers, safe money
+On screen: The Telegram group on Meera's phone, showing counts and not names. Arjun's phone shows a Telegram sign-in page with the code covered.
+Said: So for example, here, only Meera will be able to see who all said "in" to that prompt. Only me, like nobody else knows that Meera is the person who flaked, or Rohan is the person who flaked, or Arjun is the person who sat out. It's completely private. The money is held and is safe, and will only go through if the entire plan goes through. And if the plan doesn't go through, then you get your money back. So it's a very easy one-stop solution for group plans, bookings and ordering in, a variety of issues for Swiggy.

@@ -2,6 +2,21 @@
 
 A student concept for Swiggy. You share a reel. Swiggy works out the plan, shows which friends already saved a place nearby, asks each friend privately, and books once everyone has paid their own share. "who's in?" is a line on the page, not the product's name. This is not a Swiggy product.
 
+## The walkthrough video
+
+[Watch the 4-minute video](https://darkpanda06.github.io/whos-in-demo/video/walkthrough.mp4), or read [what is said and shown, minute by minute](https://darkpanda06.github.io/whos-in-demo/video/transcript.txt). It shows a second build of the same idea on three phones: a reel shared to a Swiggy-style app, a real Telegram group with a bot, each person paying their own share, a calendar event, and what happens when too few people can go. In that build the list of nearby restaurants came live from Swiggy's MCP server. Bookings, orders and payments were simulated.
+
+## The evidence
+
+The [evidence packet](https://darkpanda06.github.io/whos-in-demo/evidence/Evidence_Packet.pdf) (PDF, 8 pages) holds everything we collected. The same content is on [one web page](https://darkpanda06.github.io/whos-in-demo/evidence.html) and as [plain text](https://darkpanda06.github.io/whos-in-demo/evidence.txt).
+
+| Source | How much |
+|---|---|
+| Five student group chats, Nov 2024 to Dec 2026 | 79,956 messages, 52 calls to order food, 105 exchanges about food |
+| Survey on group plans | 133 people, 100 of them aged 18 to 24 |
+| Our own group trying to buy concert tickets | 16 friends, 2,510 messages |
+| Public posts and reports about food and grocery apps | 116 in all: 75 complaints and 41 for context, including 35 from Reddit and 74 from X |
+
 ## The problem
 
 We read five student group chats by hand and found 52 messages asking if anyone was ordering food.
@@ -27,7 +42,7 @@ Fewer people would let an assistant hold their share (40 of 100) than let it ask
 
 ## The user journey
 
-1. **Who you are.** Name, city, and hostel, PG or own place. The story uses these answers. They stay in the page's memory and are not saved or sent.
+1. **Who you are.** Name, city, and hostel, PG or own place — or skip intro in one tap to play as Riya in a Pune hostel. The story uses these answers. They stay in the page's memory and are not saved or sent.
 2. **Pick.** Three reels: dinner out, a night out, order in. You can also type your own caption.
 3. **Send.** Share the reel to Swiggy. It marks the place, the offer and the day.
 4. **Choose.** Go out or stay in. If you go out, you see what friends saved next door.
@@ -51,7 +66,7 @@ One reel can be two of these. The burger place also delivers, so the game asks: 
 
 ## How it uses Swiggy MCP
 
-The demo makes no live MCP calls. Swiggy's replies are sample data. The steps are built around tools that Swiggy's MCP servers already list, and the page names them under "what swiggy is doing" (on wide screens).
+The game on this site makes no live MCP calls. Its Swiggy replies are sample data. The build in the video made one kind of live call, a read-only restaurant search with `search_restaurants_dineout`. The steps are built around tools that Swiggy's MCP servers already list, and the page shows the extracted fields, Swiggy MCP tools, and the new multi-payer layer under "what swiggy is doing".
 
 | Step | Dineout | Scenes | Food |
 |---|---|---|---|
@@ -81,7 +96,7 @@ The same rules work without this page. The chat section has scripted samples of 
 
 ## Known limits
 
-- No live Swiggy data, so prices and slots are samples.
+- No live Swiggy data in the game, so prices and slots are samples.
 - Friends' answers are scripted. We have not tested the game with real groups.
 - Discovery through friends' saves has less evidence behind it than the silence finding.
 - Tested in desktop and phone-sized browser windows, not on a physical phone.
@@ -99,3 +114,542 @@ Each link opens one case with a sample player already filled in:
 For the main story, play dinner out: tap the paper plane, tap Swiggy, "go there", "yes, both", "everyone", ask, pay. Four people go and each pays ₹399, ₹1,596 in all.
 
 The rules have tests. With Node 22, run `npm test` in the [code](https://github.com/DarkPanda06/whos-in-demo).
+
+---
+
+GROUP PLANS INSIDE SWIGGY: PROTOTYPE WALKTHROUGH
+Length 3:58. English. Filler and repeated words removed.
+
+SUMMARY
+A new Plans tab inside Swiggy turns a saved reel into a group booking. Swiggy asks each friend privately, everyone pays their own share, and if too few can go, the people who said yes order in together instead. It joins Swiggy Dineout, Scenes and Food in one flow.
+
+WHAT IS REAL
+- The nearby restaurants marked "live from Swiggy" come from Swiggy's MCP server (search_restaurants_dineout).
+- The Telegram group and bot, the private answers, the live count, the bill split and the Google Calendar event really work.
+
+WHAT IS SIMULATED
+- Ember Grill, Low Ceiling, their offers, and every booking, order and payment. No money moves.
+- The fourth friend, Zoya, is scripted.
+- The reel's caption is read by fixed rules in our prototype, not by Swiggy's MCP.
+- This is a student concept, not the Swiggy app.
+
+TRANSCRIPT, WITH WHAT IS ON SCREEN
+
+[0:00] The problem
+On screen: Three iPhones side by side: the presenter's large phone, and smaller phones for two friends, Meera and Arjun. The presenter scrolls video reels and stops on a burger reel offering 30% off on Thursdays.
+Said: Okay. Hi guys. So this is my phone, and these, you can see, are my friends Meera and Arjun. These are their phones. So just like any normal night in the hostel, you can see me doomscrolling. I was just looking at some deals, some DJ sets, and oh, this seemed interesting. This offer seems pretty good. I might want to go and check this place out. So usually I would maybe just send this to my group. But what usually happens is people won't reply, the plan doesn't get made, and the plan dies right there.
+
+[0:34] Send the reel to Swiggy
+On screen: The reel is shared to Swiggy. Swiggy shows "Go out, or order in?" for Ember Grill: a table on Thursday at 7:30 pm with 30% off, or delivery to the hostel with 20% off.
+Said: So instead, what we've done is I can just share the reel itself with Swiggy. The MCP processes that reel, and it finds the exact place with the offer. Now in this case, I can actually go there, book a table there using Dineout, and actually go there to eat with my friends for dinner. Or I could also use Swiggy Food and order it to my hostel. Right now I want to go there,
+
+[0:56] A club friends saved
+On screen: The Ember Grill page says Meera, Arjun and Zoya saved Low Ceiling, a club 62 m away with a DJ night at 9:30 pm for ₹399 each. Below it, "Also near you, live from Swiggy" lists real restaurants, including Turger Burger and Burgrill.
+Said: so let's see how that works. And here's what Swiggy has found: some of my friends, Meera and Arjun and Zoya, found a reel about this club called Low Ceiling that seems to be nearby. So I can also add that club, since part of my group is already interested in going there, to the itinerary. It's just next to that place. So let's add that as well, and ask our friends if they want to go.
+
+[1:21] Ask friends privately
+On screen: Arjun gets the question in the Swiggy app. Meera gets it from a bot in a real Telegram group. The count goes up as people say yes.
+Said: And just like that, you can see Arjun gets a prompt on his Swiggy app, but they also get a prompt here in our group. So both of them say, yeah, let's go, I'm in. And so does Arjun. And that's it.
+
+[1:35] Everyone pays their share
+On screen: Each person pays ₹399 (demo money). The phones show "You're going!" with a table at 7:30 pm, the club at 9:30 pm and ₹0 owed. The plan is then saved in Google Calendar.
+Said: And now we can all put our money in a hold, so that everybody's actually included in the group. So that everybody's actually paying upfront. By paying upfront, it solves a lot of problems for the group organizer. And just like that, I can add this to my Google Calendar. You can see right here, I just added it to my Google Calendar. And yeah, this event is done. Lovely.
+
+[1:58] When too few can go
+On screen: A second plan is sent. Meera says yes and Arjun says no.
+Said: What happens in the case where the group doesn't actually end up making the plan complete? Let's try that again. So let's just ask some friends. And quickly, so Meera is in, but Arjun is out. Arjun is not going to come. And so there are not enough people this time to book that table.
+
+[2:23] Order in instead
+On screen: The phone says "Not enough people this time". The presenter taps "Order in together instead". The presenter and Meera pay ₹300 each (demo money) and see "Order placed". Arjun pays nothing.
+Said: But me and Meera, we still want to have that burger, and we saw that there was a discount, even 20%, if we order in. So instead of going out, both of us can order in together. In a similar way, we hold our share of that order and place the order, and just like classic Swiggy, it comes back to us. So we do group orders and group bookings, both in the same flow.
+
+[2:45] One flow, three services
+On screen: The Swiggy-style home page with Food, Instamart, Dineout, Scenes and a new Plans tab.
+Said: So the great thing about this is that we get to do group orders, like we do on Swiggy Food, ordering in. Of course, group bookings in Dineout. We can go out to eat as a group. We can even book events like we did. We can book club nights or DJ nights, or any sort of ticketed event through Swiggy Scenes, again as a group.
+
+[3:04] Live Swiggy MCP data
+On screen: The live restaurant list again, on a friend's phone.
+Said: And of course, by the way, we have the Swiggy MCP live. These are real locations close to our location, Chandigarh, being pulled from the MCP. And you can look at something like this group plan feature, where we can see our social graph,
+
+[3:15] What your friends saved
+On screen: The Plans tab: a map of places friends saved, with their faces on each place.
+Said: where all of these places have been saved by our friends nearby us. And so we have this whole social aspect to the feature as well. And the best part about booking is that all of the asks, the Telegram DMs, they're going to be private.
+
+[3:26] Private answers, safe money
+On screen: The Telegram group on Meera's phone, showing counts and not names. Arjun's phone shows a Telegram sign-in page with the code covered.
+Said: So for example, here, only Meera will be able to see who all said "in" to that prompt. Only me, like nobody else knows that Meera is the person who flaked, or Rohan is the person who flaked, or Arjun is the person who sat out. It's completely private. The money is held and is safe, and will only go through if the entire plan goes through. And if the plan doesn't go through, then you get your money back. So it's a very easy one-stop solution for group plans, bookings and ordering in, a variety of issues for Swiggy.
+
+---
+
+# The evidence
+Download the evidence packet (PDF, 8 pages) (https://darkpanda06.github.io/whos-in-demo/evidence/Evidence_Packet.pdf). This page has the same content, plus all 116 public posts at the end. Plain text version (https://darkpanda06.github.io/whos-in-demo/evidence.txt).
+Data files: 1, survey totals (https://darkpanda06.github.io/whos-in-demo/evidence/1_survey_totals.csv), 3, the 52 calls (https://darkpanda06.github.io/whos-in-demo/evidence/3_group_chat_52_calls.csv), 5, public posts (https://darkpanda06.github.io/whos-in-demo/evidence/5_public_posts.csv), 6, business model (https://darkpanda06.github.io/whos-in-demo/evidence/6_business_model.py). Files 2 and 4 hold one row per person or per exchange, so they are not published. Their totals and summaries are below.
+
+Everything Team Motion 3.5 collected for the case, in one place. Sources E1 to E4 are our own. E5 is what other people posted in public. Slide numbers refer to our deck.
+
+Ref | What we collected | How much | When | File
+E1 | Five Plaksha student group chats, read for food and plans | 79,956 messages | Nov 2024 to Dec 2026 | 3 and 4
+ | From those chats: every “anyone ordering?” we could find, traced to its outcome | 52 calls by 19 people |  | 3
+ | From those chats: exchanges about food, sorted into 18 themes | 105 exchanges, 36 people |  | 4
+E2 | Survey on group plans in general | 141 forms, 133 after removing repeats, 100 aged 18 to 24 | 8 and 9 October 2026 | 1 and 2
+E3 | Our own group chat while 16 friends tried to buy concert tickets | 2,510 messages | 24 June to 16 September 2026 | Summary below
+E4 | Business model behind the estimates | One script | Dec 2026 | 6
+E5 | Public posts and reports about food and grocery apps | 116: 75 complaints, 41 for context | Collected Dec 2026 | 5
+
+## Where each number on the slides comes from
+
+Slide | Number | Source | How we got it
+1 | 22 no reply, 7 too late, 8 turned down, 15 joined | E1 | Each call found by keyword, then sorted by hand by one reader
+1 | 13 of 15 joined within 10 minutes | E1 | Time from the call to the first yes. Typical wait 3 minutes
+1 | Two friends, the same 16 wings, nine weeks apart | E1 | 19 September and 20 November 2026
+1 | 77, 89 and 95 of 100. 44 of the 95 not repaid | E2 | Aged 18 to 24 only. Table below
+1 | 117th in the queue, seven minutes, sold out | E3 | 3 July 2026, 4:02 pm to 4:09 pm
+1 | 77 of 100 use Instagram, 70 of 100 hear from friends | E2 | Aged 18 to 24, could tick several
+2 | 57 of 100 for a private ask, 40 of 100 for holding a share | E2 | The question described a WhatsApp assistant, not Swiggy
+4 and 5 | 15 of 52 calls become orders today (29%) | E1 | Measured
+4 and 5 | 22 of 52 (43%), break even at 37%, every rupee figure | E4 | Our estimate. The pilot has to test it
+
+## E1. Group chats: what happened to 52 calls
+
+Outcome | Calls
+No text reply | 22
+Too late, already ordered | 7
+Turned down | 8
+Someone joined | 15
+
+Of the 8 turned down, nobody gave paying or splitting as the reason. They were full, wanted something else, or it was the wrong day.
+
+Call | Month | Time | Chat | What happened | Minutes to first reply
+1 | Jan 2025 | Evening | Batch food group | Turned down | 18
+2 | Jan 2025 | Evening | Batch food group | Someone joined | 5
+3 | Jan 2025 | After 11 pm | Batch food group | No text reply | 
+4 | Jan 2025 | Day | Batch food group | Someone joined | 2
+5 | May 2025 | Evening | Batch food group | Turned down | 84
+6 | May 2025 | Evening | Batch food group | Someone joined | 22
+7 | Jul 2025 | Evening | Batch food group | No text reply | 
+8 | Sep 2025 | Evening | Batch food group | No text reply | 
+9 | Sep 2025 | Evening | Batch food group | No text reply | 
+10 | Dec 2025 | Evening | Batch food group | Turned down | 4
+11 | Dec 2025 | Evening | Batch food group | Someone joined | 3
+12 | Jan 2026 | Day | Batch food group | No text reply | 
+13 | Jan 2026 | Evening | Mixed friend group | Too late, already ordered | 0
+14 | Feb 2026 | Evening | Batch food group | No text reply | 
+15 | May 2026 | Evening | Mixed friend group | Someone joined | 0
+16 | May 2026 | Evening | Batch food group | Someone joined | 0
+17 | May 2026 | Evening | Batch food group | No text reply | 
+18 | Jul 2026 | Day | Mixed friend group | Too late, already ordered | 11
+19 | Aug 2026 | After 11 pm | Close friends group | No text reply | 
+20 | Aug 2026 | After 11 pm | Mixed friend group | Too late, already ordered | 3
+21 | Sep 2026 | Evening | Student club group | Too late, already ordered | 1
+22 | Sep 2026 | Evening | Student club group | Someone joined | 5
+23 | Sep 2026 | Evening | Student club group | No text reply | 
+24 | Sep 2026 | Evening | Batch food group | No text reply | 
+25 | Sep 2026 | Evening | Student club group | No text reply | 
+26 | Sep 2026 | Evening | Student club group | No text reply | 
+27 | Sep 2026 | After 11 pm | Close friends group | No text reply | 
+28 | Sep 2026 | Evening | Batch food group | Someone joined | 3
+29 | Sep 2026 | Day | Batch food group | No text reply | 
+30 | Sep 2026 | Evening | Student club group | Someone joined | 1
+31 | Oct 2026 | Evening | Close friends group | No text reply | 
+32 | Oct 2026 | Evening | Mixed friend group | No text reply | 
+33 | Oct 2026 | After 11 pm | Close friends group | Too late, already ordered | 6
+34 | Oct 2026 | Evening | Close friends group | Turned down | 0
+35 | Oct 2026 | Evening | Close friends group | Someone joined | 9
+36 | Oct 2026 | Evening | Close friends group | No text reply | 
+37 | Oct 2026 | Day | Close friends group | Someone joined | 3
+38 | Oct 2026 | Evening | Close friends group | No text reply | 
+39 | Oct 2026 | Evening | Close friends group | No text reply | 
+40 | Oct 2026 | Evening | Student club group | Too late, already ordered | 1
+41 | Oct 2026 | Evening | Mixed friend group | No text reply | 
+42 | Oct 2026 | Evening | Student club group | Turned down | 1
+43 | Oct 2026 | Evening | Student club group | Turned down | 2
+44 | Oct 2026 | After 11 pm | Close friends group | Someone joined | 2
+45 | Oct 2026 | Day | Close friends group | No text reply | 
+46 | Nov 2026 | After 11 pm | Close friends group | Someone joined | 25
+47 | Nov 2026 | After 11 pm | Close friends group | Someone joined (the kitchen was shut) | 7
+48 | Nov 2026 | Evening | Mixed friend group | No text reply | 
+49 | Nov 2026 | After 11 pm | Close friends group | Turned down | 1
+50 | Nov 2026 | After 11 pm | Batch food group | Someone joined | 7
+51 | Nov 2026 | Day | Close friends group | Turned down | 1
+52 | Dec 2026 | After 11 pm | Close friends group | Too late, already ordered | 10
+
+## E1. Group chats: food exchanges by theme
+
+These are our summaries, not quotes. One of the 105 exchanges is left out because it repeats a claim nobody has verified.
+
+### Deal first, dish second (10)
+
+- Appends a food ask to someone else's discount message. W001
+- Tuesday deal hunt starts with the group, not an app. W002
+- Asks for offers, gets one in under two minutes, asks for a second anyway. W003
+- Same question a week later from someone else. W004
+- Late-night version. Nobody had a deal, so a friend sent ₹5 as a joke. W005
+- The offer picks the restaurant. W006
+- Ordered from a similar place the day before. The offer wins anyway. W007
+- Another week, same ask. W008
+- Dining out: sort by discount, then go wherever that is. W009
+- One person acts as the group's deal feed. W010
+
+### Same app, different offer (4)
+
+- Can't find the BOGO a friend is ordering on. The answer is just 'swiggy'. By then the friend had ordered. W011
+- One person says the offer doesn't exist; the other has it open, at a different size. W012
+- Sends directions to an offer, screenshot included, because friends can't find it. W013
+- The offer's day isn't clear even to regulars. W014
+
+### Missed by minutes (7)
+
+- Missed a shared basket by seconds. W015
+- Offer to add items sat 11 minutes unanswered. Two replies came, the order had gone a minute earlier. W016
+- Two people replied in under five minutes. Already ordered. W017
+- Would have bought the spare burger, had just ordered elsewhere. W018
+- Finds out about the group order after it is placed. W019
+- Asks who wants to order; the friend ordered minutes ago. W020
+- Asks at 1:32am. Friend has already ordered garlic bread and won't share. W021
+
+### Call gets no reply (8)
+
+- Even with a price cap in the message, no text reply. W022
+- No text reply that day. W023
+- No text reply that day. W024
+- No text reply that night. W025
+- Will take any app, still no reply. W026
+- Team member's own call. Nobody answered, even after adding the offer. W027
+- Late-night call goes unanswered. W028
+- No text reply. W029
+
+### Call works (6)
+
+- Offer, size and per-head price in the call. Joined in three minutes, time agreed. W030
+- 3:16am, joined in seven minutes. W031
+- Answered within the minute. W032
+- Vague call got 'at night, yes'. Naming dish, price and split got a taker in about 90 seconds. W033
+- A deadline in the call. Taker came 25 minutes later and still made it. W034
+- Four words, joined in a minute. W035
+
+### Portion or deal too big for one (12)
+
+- Resells a spare burger to the group. Sold within the hour. W036
+- Takes orders for the cakes in a bundle, prepaid. W037
+- Same resale, seven months later, different person. W038
+- Sells an extra dish while the order is still open. Gone in 90 seconds. W039
+- Wants 8 wings; the menu sells 16. W040
+- Two months later, a different person, the same 16 wings. W041
+- Too full to finish; sells half at a discount. W042
+- Gives away a sub. Claimed in two minutes. W043
+- Didn't like the fries, so offered them round. W044
+- Spare curry and rotis at half past midnight, claimed at once. W045
+- Solo diner wants one thing to try, not a table's worth. W046
+- The deal is ten burgers, so they poll the whole group at 1:17am. W047
+
+### Offer breaks on arrival (5)
+
+- Planned round an offer all day. At the counter at 8:12pm it was gone. W048
+- Several people planned an afternoon round a BOGO that wasn't running. W049
+- Weighing up a deal. A friend went last time and they had run out, so: phone first. W050
+- Discount covered only the cheapest items. W051
+- Mediocre meal, forgiven because it was discounted. W052
+
+### Last few hundred metres (7)
+
+- Will pay a friend to walk to the gate. W053
+- Public thank-you in exchange for a drink and chips. W054
+- Standard form of the ask. W055
+- Names the item and the floor. W056
+- Hungry, but asks who is already there before going. W057
+- Asked for parathas 47 minutes earlier. Nobody brought them. W058
+- Even the mess has a runner. W059
+
+### Nobody to eat with (5)
+
+- Asked, waited 15 minutes, went alone. W060
+- Offers to pay for whoever comes. W061
+- Asked at 7:39, asked again at 8:11. W062
+- Drops the dinner plan and orders in. Here delivery replaced company. W063
+- Wanted momos, needed someone already going. Nobody went. W064
+
+### Nothing open or delivering (6)
+
+- 2:09am, nothing delivering. W065
+- 11pm, no restaurant accepting. Friend blames rain. W066
+- Diwali. Every campus outlet shut. W067
+- Two people agreed a split at 1am, then learnt the kitchen was shut. W068
+- 1:39am, asks for anyone's leftovers. W069
+- 4:27am. A friend has already had an order delivered. W070
+
+### Asks a friend, not the listing (7)
+
+- Has photos and ratings, still asks friends to verify. They disagree. W071
+- Wants the exact order, not a restaurant. W072
+- Friend challenges an unknown listing before the order goes in. W073
+- Knows one dish there, nobody can vouch for the rest, so it dies. W074
+- Same chain, different city, different verdict. W075
+- Five restaurant names in half an hour, no table booked. Too many options is its own problem. W076
+- Wants value and taste in one short answer. W077
+
+### Calories and protein (4)
+
+- Reads calories before ordering and discounts the printed number. W078
+- Friends guess the protein in a dish. W079
+- Dessert decided on calories, by committee. W080
+- Prices a day's protein item by item. W081
+
+### Fees and price creep (5)
+
+- Fee annoys them; the cheaper app is suggested, mocked, then defended on price. W082
+- Watches one dish and expects the price to rise. W083
+- Notices a price rise on a rice bowl. W084
+- Won't pay city prices on campus. W085
+- Wants two desserts, can justify one. W086
+
+### Mess and campus food let-downs (5)
+
+- Saves the order for a bad mess day. W087
+- Mess vendor being replaced. Expects short quantities; the fallback is an app. W088
+- Same snack three times a week, one piece each. W089
+- Insect in the dessert, cucumber gone off. W090
+- Mess too crowded, goes elsewhere. W092
+
+### Tabs and settling up (4)
+
+- A running tab comes due. W093
+- Buys on credit through a friend. W094
+- Says they ate the least, yet owe one of the bigger shares. W095
+- Got a shared bill wrong, has to ask again. Probably a group meal; the chat does not say. W096
+
+### Parents can see the order (3)
+
+- Wants an energy drink at home. Order alerts go to parents, and going out costs more. W097
+- 3:27am, hungry, blames the gate-entry app for not being able to order. W098
+- Second person. Won't order a drink because parents would see. W099
+
+### App or outlet out of reach (4)
+
+- Restaurant doesn't show, then doesn't deliver. W100
+- No phone storage for the app. W101
+- Doesn't know how to order from an outlet on their own campus. W102
+- Outlet took a while to answer its phone. W103
+
+### Order failed outright (2)
+
+- Order cancelled mid-delivery after police stopped the rider. W104
+- Passes on a grandparent's complaint: Zomato would not deliver. W105
+
+## E2. Survey
+
+133 people after removing repeats, 100 of them aged 18 to 24. Reached through friends and family groups in several cities, so it is not a Plaksha sample or a random one.
+
+Answer | Aged 18 to 24 (of 100) | Everyone (of 133)
+Found out about something only after it sold out | 77 | 97
+Said maybe, or stayed quiet, when they meant no | 89 | 119
+Paid upfront for friends in the last three months | 95 | 122
+Of those, not fully repaid after a week | 44 | 52
+Finds things to do on Instagram | 77 | 92
+Hears about things from friends’ messages | 70 | 92
+Would let an assistant ask friends privately | 57 | 72
+Would let an assistant hold their share | 40 | 48
+
+Every question and answer count is in file 1. The anonymised answers are in file 2.
+
+## E3. The ticket chat
+
+16 friends tried to buy concert tickets together. The chat shows how a group loses something it wants.
+
+When | What happened
+24 June to 16 September 2026 | 2,510 messages about who is in, who pays and whose account to use
+3 July, 4:02 pm | We reach 117th in the queue
+4:02 to 4:09 pm | The group decides who wants which ticket
+4:09 pm | The page times out and the tickets are sold out
+
+## E5. Public posts
+
+75 complaints and 41 background posts, mostly from X (74) and Reddit (35). In public, people complain about an order that went wrong. In private chats, the trouble comes before the order: who is in, and in time. That gap is why we worked on the ask, not on delivery.
+
+Most common complaints | Posts
+Refund refused / support bot | 29
+Delay / cancellation | 24
+Missing / wrong items | 20
+Gate / campus access | 19
+No service / coverage | 9
+Price / fees | 8
+
+All 116 links are in file 5.
+
+## E4. Business model
+
+This is the output of file 6. Only the 52 calls and the survey answers are measured. The rest are our assumptions.
+lost: food 56%, outings 37%
+joined orders now 15/52, with 1 in 4 recovered 22.2/52 = +48%
+contribution per extra plan: food 78.4 (solo order 0.0), dineout 80, scenes 172
+extra plans per group-month: food 1.12, dineout 0.13, scenes 0.05
+per group-month GOV 904, contribution 106.9; per active student GOV 201, contribution 23.8
+300 campuses, 25% active: GOV Rs54.2 Cr, contribution Rs6.4 Cr, running cost Rs3.66 Cr, after cost Rs2.8 Cr
+break-even recovery 14.3%
+  recover 10%: contribution Rs2.6 Cr, after cost Rs-1.1 Cr
+  recover 15%: contribution Rs3.8 Cr, after cost Rs0.2 Cr
+  recover 25%: contribution Rs6.4 Cr, after cost Rs2.8 Cr
+  recover 35%: contribution Rs9.0 Cr, after cost Rs5.3 Cr
+GOV split Cr: food 26.8 dineout 20.2 scenes 7.3
+all 46.3 lakh hostel residents, 25% active: GOV Rs209 Cr, contribution Rs25 Cr
+pilot Rs lakh {'engineering': 30.0, 'campus_leads': 4.5, 'first_plan_credits': 4.0, 'research': 1.5, 'buffer': 4} 44.0
+pilot month at 8,000 active: GOV Rs16.1 lakh, contribution Rs1.9 lakh
+
+## Published sources
+
+Used for | Link
+Dineout and Scenes order value, ₹1,508 Cr, up 34.9% in a year | Investywise, Q2 FY27 results (https://www.investywise.com/swiggy-shareholders-letter-for-q2-fy27/)
+Up about 35% in a year, second report | Inc42, Q2 FY27 results (https://inc42.com/?p=577230)
+Group ordering was 6% of all orders on its first weekend. Swiggy’s own claim | Inc42, group ordering (https://inc42.com/?p=473907)
+What Swiggy MCP is | Swiggy Builders docs (https://mcp.swiggy.com/builders/docs/start/what-is-swiggy-mcp/)
+Dineout tools | Swiggy Builders docs (https://mcp.swiggy.com/builders/docs/reference/dineout/)
+Scenes tools | Swiggy Builders docs (https://mcp.swiggy.com/builders/docs/reference/scenes/)
+Food ordering, step by step | Swiggy Builders docs (https://mcp.swiggy.com/builders/docs/build/recipes/order-food/)
+Using Dineout and Food together | Swiggy Builders docs (https://mcp.swiggy.com/builders/docs/build/recipes/combined/)
+Muse and Swiggy in India | Meta, Dec 2026 (https://about.fb.com/news/2026/12/muse-is-now-in-india-and-connects-people-with-the-brands-they-love-and-use-daily/)
+
+## Limits
+
+- One campus and overlapping friends. One chat holds 80% of the messages.
+- A reply in person, a voice note or a private message would not show in the chats.
+- One reader sorted the calls. Some calls will have been missed.
+- Raw chats and the survey export hold names and phone numbers, so they are not published.
+
+## All 116 public posts
+Our paraphrases, with links. Collected on 22 December 2026. Reddit posts were read from saved copies of the post text, not from a fresh visit to each page.
+
+### X (74)
+
+- Biryani ordered at 8:30 PM had not come after almost two hours and the rider never called. The app would not let them start a refund, and the hostel gates had shut. C002, 2026-12-10 (https://x.com/EPSPrimues/status/2131075334829437358)
+- A Zepto order went missing. It turned out to be in the PG's own cafeteria. C003, 2026-12-04 (https://x.com/techsavysam/status/2128791649270861913)
+- Paid Zepto for items they never received. Says as a student with no income, no amount is small. C004, 2026-11-07 (https://x.com/RohitShukla_007/status/2119036299059577249)
+- Says a student in a hostel paid ₹133 for chicken biryani with an egg and opened it to find only rice. Swiggy Cares replied asking for the order ID. C005, 2026-10-07 (https://x.com/SantaniSubhajit/status/2107723100016308589)
+- A 3 AM hostel order: five items in the Zomato cart, then a ₹49 delivery fee made them close the app. C006, 2026-09-23 (https://x.com/buildwithpb/status/2102791841238372652)
+- Waited at the hostel gate while the Blinkit rider went straight to their floor without calling. C007, 2026-09-21 (https://x.com/Prateekrai56299/status/2102070842977030257)
+- The hostel gate shut at 9 PM, so they had to stand at the gate like a prisoner to collect a Zomato order. (Hindi) C009, 2026-09-08 (https://x.com/Sanchit64745474/status/2097253498241073440)
+- A hostel friend asked for onion and lemon in the order note and never got them. C011, 2026-08-31 (https://x.com/BooksOverKindle/status/2094146150354100602)
+- Paid for an Instamart order to a hostel. Says the rider misbehaved with their cousin, would not hand the item over and took it back. Wants a refund. C012, 2026-08-28 (https://x.com/upasana_05_05/status/2093250849124548864)
+- Recalls someone else taking their food at college, with no OTP or check at handover. Blames both Zomato and Swiggy. C013, 2026-07-24 (https://x.com/nifty_ki_call/status/2080564448687948267)
+- Says the rider left the order on the PG stairs and marked it delivered. The package was in bad condition when found. Wants a refund. C014, 2026-07-17 (https://x.com/PragatiJai84149/status/2078021000244179300)
+- A ₹249 Zepto order was marked delivered but never arrived. Checked with the hostel gate and people nearby. C019, 2026-02-09 (https://x.com/Divi_2405/status/2020890900776550868)
+- Delivery charges cost almost as much as the food, because the college hostel is outside the city. C021, 2026-01-28 (https://x.com/28h0nsool/status/2016431250236702943)
+- Says Swiggy refused a student a ₹1,050 refund for food past its expiry date, and that they will complain to FSSAI. C022, 2026-01-28 (https://x.com/AbhiAbhi1993121/status/2016492716461527308)
+- A cake for a college friend's birthday arrived crushed. Says support offered ₹32 back, not the full price. C023, 2026-01-19 (https://x.com/iamaasthariya/status/2013241943535349977)
+- Says orders keep getting delayed until the hostel gate is locked for the night, so the student loses both the food and the money. (Hindi; posted twice, counted once.) C024, 2026-01-15 (https://x.com/Avni_chodhary/status/2011841791906234646)
+- Says neither Zomato nor Swiggy delivers pure-veg food before 3 to 4 PM where they live, and the hostel mess does not suit them either. C029, 2025-10-02 (https://x.com/Avoid_potato/status/1973635940242645117)
+- Collected a roommate's birthday cake from Zomato after an hour's wait. The warden then took it, as cakes cannot be cut in the hostel. C031, 2025-08-08 (https://x.com/AbhinavXJ/status/1953752678812516600)
+- Five friends ordered ₹700 of food from Zomato because hostel food was bad. Says the quantity was not even half of what it should be, and they went hungry. C033, 2025-04-21 (https://x.com/idkanurag/status/1914279081123708933)
+- A Zepto order 10 minutes late, which they call a tier-3 college student's struggle. C035, 2025-01-22 (https://x.com/DalipTandon_1/status/1882088578517549262)
+- Entered the college address by mistake, 14 km away, and says Zepto gave no option to cancel. C036, 2025-01-16 (https://x.com/x_ansaar/status/1879935164857364855)
+- Waited 1.5 hours for a Zomato order while the hostel mess had already closed. C040, 2024-10-11 (https://x.com/Avoid_potato/status/1844665667468894649)
+- Ordered mutton biryani and got chicken. Says the support agent closed the chat without listening. C041, 2024-08-30 (https://x.com/stoic909/status/1829486995573440698)
+- Says Swiggy One free delivery was cut to a 7 km limit, and that their college hostel mates are moving to Zomato. C042, 2024-06-21 (https://x.com/sahuni_mama/status/1804154703695241434)
+- Stuck in Hyderabad rain, then a 6 km walk to a PG with no power or water. Zomato and Swiggy both showed as unavailable. C043, 2024-05-07 (https://x.com/mohitrakhade20/status/1787889723056287866)
+- Regrets a Zomato order and says Zomato would not treat it as an issue. Hostel meals had stopped for the month. C044, 2024-04-28 (https://x.com/hermixgallery/status/1784648171945386387)
+- Parent of a student in exam season: a pure-veg paneer order reached the hostel as chicken rice. Says support quoted 6 to 8 hours, then refused a refund. C045, 2024-03-22 (https://x.com/shivbfsi/status/1771230216318251111)
+- The rider dropped a Zomato order at the wrong hostel. Curfew meant they could not go out, and the guard would not carry it 10 feet because it was non-veg. C046, 2024-03-19 (https://x.com/gatha_writes/status/1770073897716912400)
+- Was delivered non-veg soup instead of veg. A hostel roommate spotted it after a few spoons. C047, 2024-03-19 (https://x.com/Sanch_aari/status/1770124877741294034)
+- A friend ordered chocolates on Instamart and got a bag of vegetables and groceries, with no use for them in a hostel. C048, 2024-02-03 (https://x.com/delhimetroftw/status/1753755796104786085)
+- Jokes that the cricket match is ending faster than Swiggy can get an order to their hostel. (Hinglish) C049, 2023-11-02 (https://x.com/jaaniii_29/status/1720088624841302148)
+- Group order placed around 8:30 PM. The rider said he was at a different address, and it came near 11 PM after many calls. The hostel guard took it in. C050, 2023-10-14 (https://x.com/Monky20004/status/1713049038130761778)
+- Says they paid for an order to a boys' hostel, never got it, and the rider used abusive language. C051, 2023-09-26 (https://x.com/saha2004_Abhi/status/1706714294824714564)
+- A friend's Zomato pizza reached the hostel thrown about in the box. Asks for more careful packing. C052, 2023-08-27 (https://x.com/VedVery5/status/1695859947794567179)
+- Complains of repeated poor service by Zomato riders on a medical college campus of over 5,000 staff and students. C053, 2023-08-20 (https://x.com/Dr_PraveenGarg/status/1693153401868337169)
+- A Zomato order to a women's hostel. Says the rider came near 11 PM and left without handing it over, then claimed he gave it to her. Hostel CCTV showed no handover. Zomato Care replied privately. C055, 2023-06-30 (https://x.com/priyadav__/status/1674843337432666112)
+- Says the Zomato rider cancelled because he was too scared to come inside campus, and they were still charged. C056, 2023-06-08 (https://x.com/antetokanji/status/1666854061600288768)
+- Walked from the hostel to the college gate to collect a Swiggy order, then waited 45 minutes for the rider. C057, 2023-05-14 (https://x.com/smritinaik1421/status/1657696674851221505)
+- Lives in a government hostel and asks Zomato to send their money back, saying every rupee matters. C058, 2022-08-12 (https://x.com/Ravitejakommu3/status/1558157454986186753)
+- A 1 AM hostel order came two hours late. Jokes that the whole hostel will kill them for it. C059, 2022-07-22 (https://x.com/Beard_Pakoda/status/1550239230726512640)
+- Order promised in 30 minutes took 82. Says support staff were rude, and that their college professor speaks better. C060, 2022-05-12 (https://x.com/iamharshCha/status/1524700019122601984)
+- Riders do not come into the hostel, so students walk to the main gate. Says Zomato refused the late-delivery refund, claiming the location was different. C061, 2022-05-09 (https://x.com/PrakharNagpal/status/1523685208457093121)
+- Tells Zomato there are no restaurants near their hostel. C062, 2022-03-03 (https://x.com/SRKTweetDiary/status/1499352505888948227)
+- Missed hostel dinner on New Year's Eve and the Swiggy order never came. With a 10 PM curfew, dinner was an expired packet of Maggi. C064, 2021-12-31 (https://x.com/trishsh_/status/1476957014567768064)
+- First Swiggy order, placed at 7:34 PM before a 9 PM curfew. Told at 8:49 PM it could not come. Says 12 minutes with support got nowhere and there was nothing to eat in the hostel. C065, 2021-04-04 (https://x.com/AagamDesai/status/1378734165730979846)
+- A rider was turned away from their campus for not wearing a mask during Covid. The writer questions hygiene checks. C066, 2021-02-25 (https://x.com/trailsoftravel/status/1364869600119201794)
+- Ordered at 8:30 PM and was later told it could not be delivered. By then most restaurants had closed and they could not leave the hostel. C067, 2021-02-21 (https://x.com/Azadali1999/status/1363526858168492037)
+- Says the restaurant charges no packing fee and includes taxes, yet Zomato adds taxes, packing and delivery on an order to their PG. C068, 2020-11-20 (https://x.com/VihanGupta13/status/1329698247170932737)
+- Says Domino's refused to deliver to the KIMS Hubli boys' hostel and asked them to collect from the main gate. (Covid lockdown, March 2020) C069, 2020-03-24 (https://x.com/DrViswasUro/status/1242420012159094784)
+- A computer science student chatted for 20 minutes about an order over an hour late, then realised it was a bot. It offered to cancel just as the food arrived. C070, 2020-02-04 (https://x.com/karthik_raja_96/status/1224733374037643264)
+- Asks Zomato why it accepts orders inside LPU campus if it will not deliver there. C071, 2020-02-02 (https://x.com/vikas743yadav/status/1223960053364842496)
+- On the Sankranti holiday the hostel served no food, so they had to order in and were charged ₹10 extra for high demand. Names Swiggy and Zomato. (Telugu) C072, 2020-01-15 (https://x.com/AachMan53/status/1217348854619631617)
+- A student cancelled a ₹130 Zomato order within a minute and says the full amount was kept. C073, 2019-11-11 (https://x.com/Akshays_Msd14/status/1193832030267531264)
+- Says riders refuse to deliver inside the IIM Ahmedabad campus and ride without helmets. C074, 2019-10-08 (https://x.com/guptaankit50/status/1181473839152128001)
+- Says a restaurant failure and an app problem cost them dinner, and by then their PG had closed for the night. C075, 2016-12-19 (https://x.com/KhalsaSpeaks/status/810907489906495488)
+- The warden would not let them take food a roommate had cooked, so they ordered plain roti from Zomato despite paying for the mess. C078, 2026-11-14 (https://x.com/_Creation22/status/2121631798140805370)
+- After an outsider harassed two students, the college stopped Zomato and Blinkit riders at the gate after 9 PM. The girls' hostel itself shuts at 9 PM. C081, 2026-09-27 (https://x.com/DrShivam_baghel/status/2104228134543659037)
+- Blinkit riders are not allowed inside campus, and the hostel is a long way from the main gate. C082, 2026-09-13 (https://x.com/sikhaaayaar/status/2098846136706769285)
+- Lists hostel rules they hate: no ordering from Zomato or Swiggy, no fridge, and in by 6 PM. C089, 2026-08-15 (https://x.com/ridmeowl/status/2088640018369925293)
+- Describes NIT Rourkela students walking about 2 km to collect Zomato orders, then starting a WhatsApp group that delivers to hostel rooms for ₹20 an order. C094, 2026-04-16 (https://x.com/DeepStarts/status/2044658515806236995)
+- Works at a private university where Blinkit cannot deliver on campus, so people walk 1 km to the main gate. C097, 2026-01-30 (https://x.com/idaaning/status/2017167007456878708)
+- The hostel gate closes at 10 PM, so some students buy Zepto snacks on offer and resell them in the hostel group at midnight. C098, 2026-01-12 (https://x.com/nav23_/status/2010746467968069784)
+- Riders cannot pass their college's main gate, so parcels are left with the guard. At 10:30 PM they were too tired to go and fetch theirs. C103, 2025-04-14 (https://x.com/YoThormybro/status/1911819177318293609)
+- Has to set off for the campus gate, a 7-minute walk, the moment a Zepto order is paid, because the rider takes 5. C104, 2025-02-15 (https://x.com/Isomorphs/status/1890642820244939011)
+- Has often seen Swiggy and Zomato riders outside campus gates because security does not let them in. Says mess and canteen food is not always available. C105, 2025-01-21 (https://x.com/GaneshPuttu/status/1881634204506849782)
+- Blinkit store to the main gate: 10 minutes. Their hostel to the main gate: 20 minutes. C106, 2025-01-06 (https://x.com/another_sharma/status/1876252645931033008)
+- Says other students used to steal their food at college. Credits Swiggy for refunding it without fuss. C107, 2024-10-14 (https://x.com/nairoooooo/status/1845802296510124476)
+- Says delivery riders may enter only by the Adyar main gate and go only as far as the management block, where everyone collects. (Tamil) C108, 2024-09-12 (https://x.com/Kart_view/status/1834138615158583502)
+- A student account lists demands: better mess food, and an end to a Zomato and Swiggy ban that it says applies to students but not faculty. C110, 2024-08-10 (https://x.com/studentmnit/status/1822000274497794052)
+- Hostel security lets in only grocery and courier riders at night, so a BigBasket rider carried their food order in. C111, 2023-01-09 (https://x.com/deepugami/status/1612498060474716160)
+- Says insects were found in hostel mess food and 30 students got food poisoning, so students are ordering from Zomato. C112, 2022-09-22 (https://x.com/devp10/status/1572915941146783744)
+- After some girls fell ill, says the hostel banned Zomato and Swiggy instead of fixing its own food and water. C113, 2022-05-27 (https://x.com/_am7ias/status/1530241064095072256)
+- Remembers midnight Swiggy orders after the hostel gate shut, with the packet hauled up on tied dupattas. (Hinglish) C114, 2021-04-15 (https://x.com/crazy4blackpink/status/1382761010910490624)
+- Says door delivery to University of Hyderabad hostels has stopped, naming Swiggy, and students must walk to the campus gate. C116, 2017-10-13 (https://x.com/rahulvpisharody/status/918732419951239170)
+
+### Reddit (35)
+
+- A hostel student had a family order cancelled so they could place it again themselves, and Zomato kept the full ₹419.84. They call it their own mistake, do not blame Zomato, and are asking for a one-time refund. (Posted in two subreddits, counted once.) C001, 2026-12-14 (https://www.reddit.com/r/Zomato/comments/1ykn1rr/has_anyone_successfully_received_a_refund_from/)
+- Says Blinkit has shown as unavailable for many days. A reply says orders go through if the pin is set just outside the gate and you collect there. C008, 2026-09-12 (https://www.reddit.com/r/iitbombay/comments/1wdyu7a/why_blinkit_isnt_working_on_campus/)
+- Passes on what a Blinkit rider told them: Instamart and Zepto riders were on strike because the map puts Thapar closer than it is, so they ride further for little pay. Blinkit's own strike had just ended. (Hinglish) C010, 2026-09-01 (https://www.reddit.com/r/ThaparUniversity/comments/1w46vqo/comment/p760zee/)
+- Points out that Swiggy was started by BITS Pilani people but does not serve Pilani. A reply says it did in 2022-23. C015, 2026-07 (approx.) (https://www.reddit.com/r/BITSPilani/comments/1vbrj1f/swiggy_is_a_bits_pilani_startup_but_they_dont/)
+- After about two years of deliveries, Instamart showed as closed for their campus from one week to the next, with no reason given. They liked it and want it back. C016, 2026-05-18 (https://www.reddit.com/r/Chandigarh/comments/1tgx6s5/why_did_instamart_suddenly_stop_delivering_to_uni/)
+- Ordered half a biryani with two pieces of chicken tikka. Got one proper piece, and says the chicken was dry and visibly stale. Posted on the r/manipal college forum. C017, 2026-05 (approx.) (https://www.reddit.com/r/manipal/comments/1tpepbt/received_stale_food_and_incorrect_portion_from/)
+- The title says they have cramps, are in a hostel with no food delivery apps available, and cannot study. The post is an image we have not seen. C018, 2026-03-10 (https://www.reddit.com/r/MEDICOreTARDS/comments/1rpwwbx/cramps_no_food_delivery_apps_available_hostel/)
+- Instamart sent brown bread instead of white and promised a refund. Over an hour later they were told to return it, after sharing it with roommates. C025, 2025-12-20 (https://www.reddit.com/r/swiggy/comments/1prdsob/why_con_a_broke_college_student/)
+- Says the PG's food is so bad that they spend over ₹4,000 a month on Swiggy and Zomato, and is thinking of moving to a shared flat. Does not say they are a student. C027, 2025-11-16 (https://www.reddit.com/r/Bengaluru/comments/1oyaxca/pg_food_vs_swiggyzomato/)
+- When ordering an hour before the campus gates close, a late rider means cancelling. Some riders cannot find the college. Says a refund does not always follow. C028, 2025-10-10 (https://www.reddit.com/r/swiggy/comments/1o2c9h6/comment/nippd6s/)
+- Living in a PG for university, ordered snacks from a place 5 to 10 minutes' walk away. They took about three hours, with rider and restaurant blaming each other. Says they quit Swiggy food around 2019, and that Instamart later took a payment, never confirmed the order and refused a refund. C030, 2025-09-05 (https://www.reddit.com/r/swiggy/comments/1n7zf02/comment/ncizmn6/)
+- Asked if delivery apps now come to SRM hostels, one student says four riders refused them over three days. C034, early 2025 (approx.) (https://www.reddit.com/r/SRMUNIVERSITY/comments/1iqsm5r/comment/md2x23f/)
+- Replies to the cancelled-dinner post that they are at the same IIT and had the exact same issue two months earlier, with pastries for a friend's birthday. C037, 2024-11-11 (https://www.reddit.com/r/swiggy/comments/1gnhbhb/comment/lwmeqy1/)
+- Paid by UPI for a hostel dinner. The rider asked them to come to the main gate because outsiders are barred after 10:30 PM. His bike then broke down, and the app never showed the replacement rider. Swiggy cancelled the order and charged the full amount. Says a promised refund of about ₹400, a tenth of their pocket money, had not come a week later. C038, 2024-11-09 (https://www.reddit.com/r/swiggy/comments/1gnhbhb/this_is_such_a_scam/)
+- Stood outside the hostel for 20 minutes, then waited over an hour while the app said 2 minutes. The wait jumped to 140 minutes and the rider did not pick up. The promised refund had not come after 6 hours. It came in full about two hours after they posted. C039, 2024-10-20 (https://www.reddit.com/r/swiggy/comments/1g7u4ia/refund_not_given/)
+- Says delivery riders clog campus traffic and suggests lockers at the entry gate, with drones to the hostel. Most replies call the drones impractical. C076, 2026-12-20 (approx.) (https://www.reddit.com/r/ThaparUniversity/comments/1ypoqpv/)
+- Asks why food from nearby restaurants cannot be delivered near gates 51 and 52, so hostel students must walk to the arch gate. C077, 2026-12-06 (https://www.reddit.com/r/SRMUNIVERSITY/comments/1yebtlf/hostel_food_delivery_issue/)
+- Asks for a girlfriend who has just joined: she says Instamart and other apps do not come to her hostel gate, and does not know how others get late-night food. C079, 2026-11-10 (https://www.reddit.com/r/RimsRaipur/comments/1xsyg52/are_delivery_people_allowed_to_reach_the_girls/)
+- Says only Blinkit and Amazon Now work at Plaksha. Orders go to gate 1 and are accepted only if the person is there to collect. C080, 2026-10-07 (https://www.reddit.com/r/plaksha/comments/1wzt3zl/comment/peera65/)
+- Told a new student that riders seen inside campus are delivering to professors, and that students must walk to gate 2 or gate 4. C083, 2026-09 (approx.) (https://www.reddit.com/r/manipal/comments/1w7t8fz/comment/p8321qg/)
+- A student recalls talking security and the warden into one 2 AM order. Notices banning food parcels after curfew went up the next day. Others in the thread say some hostels still allow it. C084, 2026-08-23 (https://www.reddit.com/r/manipal/comments/1vvl7q3/comment/p5car25/)
+- Says students in the WGSHA and NIH hostels could not collect food orders after curfew. Others say most KMC hostels allow it at the gate. C085, 2026-08-22 (https://www.reddit.com/r/manipal/comments/1vvl7q3/comment/p5b0moa/)
+- Says riders may come only as far as the main gate, and is not sure students can still leave the hostel after 10 PM to collect. (Hinglish) C086, 2026-08-20 (https://www.reddit.com/r/BITMesra/comments/1vtvpxn/comment/p4wsivf/)
+- Saw a Blinkit rider outside a girls' hostel and asks why others must go to T Gate for a simple delivery. C087, 2026-08-18 (https://www.reddit.com/r/iitmadras/comments/1vrdqz4/comment/p4cyor0/)
+- Students say Swiggy, Zomato and Blinkit may go only as far as points such as Gajendra Circle and T Gate, partly because of past deer accidents. C088, 2026-08-18 (https://www.reddit.com/r/iitmadras/comments/1vrdqz4/)
+- Says Swiggy and Zomato food cannot be brought onto campus, let alone into the hostel. Another student says it is barred from hostels but can be eaten at a campus food area. (Hinglish) C090, 2026-07-08 (https://www.reddit.com/r/chitkara_university/comments/1uqr4lz/comment/owdexjj/)
+- Blames the Instamart stoppage on Panjab University closing gates and letting people in only by gate 1. Another student replies that gates were blocked before and riders still got in. C091, 2026-05-19 (https://www.reddit.com/r/Chandigarh/comments/1tgx6s5/comment/ommmbti/)
+- A student says orders reach the hostel gate until 11 or 11:30 PM, never the room. C092, 2026-05-08 (https://www.reddit.com/r/iitbombay/comments/1t65ut6/comment/oknj95v/)
+- Asks if there is any way to get food from the arch gate to the girls' hostel after 6:30 PM. Hates the mess food. C093, 2026-04-24 (https://www.reddit.com/r/SRMUNIVERSITY/comments/1sumvvi/is_there_anyway_to_get_food_from_arch_gate_to/)
+- Asks why Blinkit and Zomato riders can reach the girls' hostel gate but not the boys'. A reply says they stop at a guarded barricade near the girls' hostel. C095, 2026-04-02 (https://www.reddit.com/r/nitkurukshetra/comments/1saf7hy/blinkit_and_zomato_are_allowed_at_the_girls/)
+- Says the same happens at DTU: riders reach the front of the girls' hostel but are stopped 500 m before the boys' hostel gate. C096, 2026-04-02 (https://www.reddit.com/r/nitkurukshetra/comments/1saf7hy/comment/odwe025/)
+- A rider says Swiggy had warned of orders stolen from this hostel's reception, yet the customer asked for the food to be left there with a guard. C099, 2025-11-19 (https://www.reddit.com/r/swiggy/comments/1p0zi9e/womens_safety_and_petty_theft/)
+- Hostel students are told to enter gate number 4 as their delivery address. C100, 2025-09-18 (https://www.reddit.com/r/ChandigarhUniversiti/comments/1nk4lj3/comment/nev3jxn/)
+- An incoming student reads that outside food is not allowed in hostel rooms and asks where they are meant to eat what they order. C101, 2025-06-10 (https://www.reddit.com/r/Manipal_Academics/comments/1l85hmd/)
+- Says Swiggy and Zomato reach their hostel only until 9 PM. A reply says riders get as far as the hostel gate, not the room. C109, 2024-08-29 (https://www.reddit.com/r/Btechtards/comments/1f46gyw/)
+
+### Voxya (2)
+
+- The order went to the wrong location and came late. The hostel does not allow deliveries after a set hour. Says the whole amount was kept as a cancellation fee. C032, 2025-06-05 (https://voxya.com/consumer-complaints/refund-not-issued/245336)
+- A student in a PG on a tight budget says the rider never called or came. The grocery order was still marked cancelled, with a charge Swiggy would not refund. C054, 2023-08-06 (https://voxya.com/consumer-complaints/didn-t-receive-order-and-swiggy-has-refused-to-pay-refund-as-well-/206714)
+
+### ConsumerComplaints.in (2)
+
+- Ordered two biryanis at 12:15 AM from about 3.5 km away. After 2.5 hours there was no food and the rider was not answering. Swiggy replied; marked resolved. C020, 2026-02-04 (https://www.consumercomplaints.in/swiggy-order-not-satisfied-on-time-and-the-price-already-paid-in-full-c3539203)
+- A student says the rider neither called nor rang, and the order was cancelled about ten minutes later. Says they never cancelled it. Marked resolved on the site. C063, 2022-02-15 (https://www.consumercomplaints.in/swiggy-order-not-delivered-and-refund-also-denied-c3122267)
+
+### The News Minute (1)
+
+- The university stopped outside vendors bringing in cooked food. Students called it ridiculous. The article does not name Swiggy. C115, 2017-10-13 (https://www.thenewsminute.com/telangana/uni-hyd-bans-outside-food-safeguard-campus-eateries-students-call-it-ridiculous-69949)
+
+### Insight IIT Bombay (1)
+
+- Food and quick-commerce riders may enter only from 6 AM to 11 PM; the limit used to be 3 AM. Later orders are collected at the gates. Reports wide student discontent. C102, 2025-05-31 (https://insightiitb.org/iitb-campus-security-autos-deliveries-student-2025/)
+
+### LiveLaw (1)
+
+- A law student's 1 kg of oranges from Instamart weighed 824 g. The district consumer commission held Swiggy and Instamart liable and awarded ₹2,000. C026, 2025-11-21 (https://www.livelaw.in/consumer-cases/chandigarh-consumer-commission-holds-swiggy-instamart-liable-for-short-delivery-orders-compensation-310692)

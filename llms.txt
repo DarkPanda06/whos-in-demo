@@ -2,13 +2,22 @@
 
 > A student concept for Swiggy. Share a reel, see which friends saved a place nearby, ask each of them privately, and book once everyone has paid their own share. Playable in the browser. Not a Swiggy product.
 
-The page is a game that needs JavaScript. Everything it shows is also written out in the text files below. No live Swiggy call is made. Friends, places, prices and payments are samples. Reading captions, matching, private answers, the deadline and the money split run for real, using fixed rules and no AI model.
+The page is a game that needs JavaScript. Everything it shows is also written out in the text files below. The game makes no live Swiggy call. The video shows a second build that reads nearby restaurants live from Swiggy's MCP. Friends, places, prices and payments are samples. Reading captions, matching, private answers, the deadline and the money split run for real, using fixed rules and no AI model.
 
 ## Read
 
 - [How it works](https://darkpanda06.github.io/whos-in-demo/about.html): problem, journey, three cases, Swiggy MCP tools, what is real, known limits
 - [The same as plain text](https://darkpanda06.github.io/whos-in-demo/llms-full.txt)
 - [Instructions for browsing agents](https://darkpanda06.github.io/whos-in-demo/agents.txt): how to play each case, and what should happen
+
+## Evidence
+
+- [All the evidence as plain text](https://darkpanda06.github.io/whos-in-demo/evidence.txt): 52 traced messages, 104 chat exchanges, survey counts, 116 public posts with links, business model, limits
+- [The same as a web page](https://darkpanda06.github.io/whos-in-demo/evidence.html)
+- [Evidence packet, PDF](https://darkpanda06.github.io/whos-in-demo/evidence/Evidence_Packet.pdf)
+- [Video walkthrough, MP4 with captions](https://darkpanda06.github.io/whos-in-demo/video/walkthrough.mp4)
+- [Video transcript, with what is on screen](https://darkpanda06.github.io/whos-in-demo/video/transcript.txt)
+- Data files: [survey totals](https://darkpanda06.github.io/whos-in-demo/evidence/1_survey_totals.csv), [the 52 calls](https://darkpanda06.github.io/whos-in-demo/evidence/3_group_chat_52_calls.csv), [public posts](https://darkpanda06.github.io/whos-in-demo/evidence/5_public_posts.csv), [business model](https://darkpanda06.github.io/whos-in-demo/evidence/6_business_model.py)
 
 ## Play
 
